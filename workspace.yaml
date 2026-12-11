@@ -1,0 +1,5 @@
+xirang-workspace: 1
+members:
+  - packages/ela
+  - packages/rvdbg
+  - packages/rvtrace
