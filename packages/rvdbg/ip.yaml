@@ -1,0 +1,68 @@
+name: rvdbg
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: rvdbg-tapeout-bsv
+  display_name: RISC-V external debug
+  summary: A Debug Module with a JTAG Debug Transport Module for one RISC-V 
+    hart.
+  category: debug
+  subcategories:
+  - riscv
+  ip_family: rvdbg
+  integration_profile: []
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    # 只发起、不被访问：DMI 留在 IP 里面，由 JTAG 进（Debug Spec 6.1）
+    shape: none
+    aw: 12
+    dw: 32
+params:
+  # IDCODE 的厂商号、零件号、修订号（Debug Spec 6.1.3），与 ainfo 同名同范围，装配时给同一个数
+  bank:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 127
+  maker:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 126
+  part:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 65535
+  rev:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 15
+test:
+  noarea:
+  - bank
+emit:
+- kind: bsv
+  package: Rvdbg
+  module: mkRvdbg
+  config_type: RvdbgCfg
+  interface: RvdbgIfc
+  pins:
+  # 给调试器的四根线；给核的口：停与恢复两根电平、停没停一根回线、寄存器与内存访问各一个 RegManager、ndmreset
+  - name: jtag
+    type: Jtag
+  - name: core
+    type: DmCore
+deps:
+  hwcore: ^0.1
