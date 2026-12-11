@@ -1,0 +1,64 @@
+name: ela
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: ela-xirang-bsv
+  display_name: Embedded Logic Analyzer
+  summary: 32-bit trace capture buffer with masked pattern trigger, post-trigger window, software injection, and optional RLE.
+  category: infrastructure
+  subcategories:
+  - debug
+  - trace
+  ip_family: ela
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  depth:
+    type: int
+    default: 32
+    range: [16, 64]
+features:
+  rle:
+    type: bool
+    default: false
+    desc: Enable run-length encoding repetition counter per captured trace entry
+test:
+  unused:
+  - ctrl_wr
+  - ctrl_wr_val
+  - sample_inj_wr
+  - sample_inj_wr_val
+  extra:
+  - depth: 64
+    rle: true
+  - depth: 16
+    rle: false
+emit:
+- kind: bsv
+  package: Ela
+  module: mkEla
+  config_type: ElaCfg
+  interface: ElaIfc
+  ctrl: regs
+  pins:
+  - name: pins
+    type: ElaPins
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

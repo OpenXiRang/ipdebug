@@ -1,0 +1,53 @@
+ip: ela
+contract: { aw: 8, dw: 32 }
+base: 0x10022000
+size: 0x100
+regs:
+  - name: ctrl
+    offset: 0x00
+    desc: ELA control ([0] arm, [1] sw_trig, [2] clear, [3] irq_en)
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: trig_mask
+    offset: 0x04
+    desc: Trigger comparison bitmask
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: trig_val
+    offset: 0x08
+    desc: Trigger expected value under mask
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: post_cnt
+    offset: 0x0C
+    desc: Post-trigger samples to record before done
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 4 }]
+  - name: sts
+    offset: 0x10
+    desc: Status ([0] armed, [1] triggered, [2] done, [15:8] wr_ptr)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sample_inj
+    offset: 0x14
+    desc: Inject deterministic 32-bit trace sample
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: rd_idx
+    offset: 0x18
+    desc: Trace buffer read index
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rd_data
+    offset: 0x1C
+    desc: Trace sample word at rd_idx
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: rd_meta
+    offset: 0x20
+    desc: Optional RLE repetition count at rd_idx
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

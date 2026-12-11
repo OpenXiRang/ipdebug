@@ -1,0 +1,12 @@
+package TrigMatch(
+  elaMaskMatch,
+  elaRleCanMerge
+) where
+
+elaMaskMatch :: Bit 32 -> Bit 32 -> Bit 32 -> Bool
+elaMaskMatch smp mask val =
+  mask /= 0 && (smp & mask) == (val & mask)
+
+elaRleCanMerge :: Bool -> Bool -> Bit 32 -> Bit 32 -> Bit 8 -> Bool
+elaRleCanMerge rleEn hasLast smp lastDat wrPtr =
+  rleEn && hasLast && smp == lastDat && wrPtr > 0
