@@ -1,0 +1,49 @@
+ip: rvtrace
+contract: { aw: 8, dw: 32 }
+base: 0x10039000
+size: 0x100
+regs:
+  - name: ctrl
+    offset: 0x00
+    desc: Control ([0] enable, [1] hist_en, [2] irq_en, [3] clear)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: pc_in
+    offset: 0x04
+    desc: Retiring instruction PC
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: target_in
+    offset: 0x08
+    desc: Indirect branch / exception target address
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: retire_cmd
+    offset: 0x0C
+    desc: Push retire event ([1:0] type 1=sync 2=dir_br 3=indir_br, [2] taken)
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: rd_idx
+    offset: 0x10
+    desc: Trace packet FIFO read index
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: pkt_out
+    offset: 0x14
+    desc: Encoded 32-bit trace packet at rd_idx
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: hist_out
+    offset: 0x18
+    desc: Compressed branch taken/not-taken history shift register
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sts
+    offset: 0x1C
+    desc: Status ([0] valid, [1] dropped, [15:8] pkt_cnt, [23:16] drop_cnt)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

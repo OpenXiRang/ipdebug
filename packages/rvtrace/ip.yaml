@@ -1,0 +1,59 @@
+name: rvtrace
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: rvtrace-xirang-bsv
+  display_name: RISC-V N-Trace Packetizer and Sink
+  summary: RISC-V N-Trace encoder emitting compressed branch-history and target-address packets into a circular trace FIFO.
+  category: infrastructure
+  subcategories:
+  - trace
+  - debug
+  ip_family: rvtrace
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  fifoDepth:
+    type: int
+    default: 32
+    range: [16, 64]
+features:
+  branchHist:
+    type: bool
+    default: true
+    desc: Accumulate branch-taken/not-taken history bitmap
+test:
+  unused:
+  - retire_cmd_wr
+  - retire_cmd_wr_val
+  extra:
+  - fifoDepth: 16
+    branchHist: false
+  - fifoDepth: 64
+    branchHist: true
+emit:
+- kind: bsv
+  package: Rvtrace
+  module: mkRvtrace
+  config_type: RvtraceCfg
+  interface: RvtraceIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

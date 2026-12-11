@@ -1,0 +1,16 @@
+package TracePkt(
+  rvtBuildPacket
+) where
+
+rvtBuildPacket :: Bool -> Bool -> Bit 2 -> Bit 1 -> Bit 32 -> Bit 32 -> Bit 32 -> (Bool, Bit 32, Bit 32)
+rvtBuildPacket bhEn histOn evType taken pc target hist = case evType of
+  1 -> (True, (0x1 :: Bit 4) ++ pc[27:0], hist)
+  2 ->
+    if bhEn && histOn then
+      let nxHist :: Bit 32 = hist[30:0] ++ taken
+      in if hist[31:31] == 1 then (True, (0x2 :: Bit 4) ++ hist[27:1] ++ taken, nxHist)
+         else (False, 0, nxHist)
+    else
+      (True, (0x2 :: Bit 4) ++ (0 :: Bit 27) ++ taken, hist)
+  3 -> (True, (0x3 :: Bit 4) ++ target[27:0], hist)
+  _ -> (False, 0, hist)
