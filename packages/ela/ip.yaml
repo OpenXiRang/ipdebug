@@ -1,14 +1,15 @@
 name: ela
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang:
 - bsv
 - bh
 identity:
-  slug: ela-xirang-bsv
+  slug: ela-openxirang-bsv
   display_name: Embedded Logic Analyzer
-  summary: 32-bit trace capture buffer with masked pattern trigger, post-trigger window, software injection, and optional RLE.
+  summary: 32-bit trace capture buffer with masked pattern trigger, post-trigger window,
+    software injection, and optional RLE.
   category: infrastructure
   subcategories:
   - debug
@@ -30,7 +31,9 @@ params:
   depth:
     type: int
     default: 32
-    range: [16, 64]
+    range:
+    - 16
+    - 64
 features:
   rle:
     type: bool
@@ -60,5 +63,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1

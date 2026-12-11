@@ -1,14 +1,15 @@
 name: rvtrace
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang:
 - bsv
 - bh
 identity:
-  slug: rvtrace-xirang-bsv
+  slug: rvtrace-openxirang-bsv
   display_name: RISC-V N-Trace Packetizer and Sink
-  summary: RISC-V N-Trace encoder emitting compressed branch-history and target-address packets into a circular trace FIFO.
+  summary: RISC-V N-Trace encoder emitting compressed branch-history and target-address
+    packets into a circular trace FIFO.
   category: infrastructure
   subcategories:
   - trace
@@ -30,7 +31,9 @@ params:
   fifoDepth:
     type: int
     default: 32
-    range: [16, 64]
+    range:
+    - 16
+    - 64
 features:
   branchHist:
     type: bool
@@ -55,5 +58,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1
