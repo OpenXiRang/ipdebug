@@ -2,6 +2,7 @@ name: rvtrace
 version: 0.1.0
 spec: '2.0'
 kind: ip
+layer: L4
 lang:
 - bsv
 - bh
