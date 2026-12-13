@@ -59,8 +59,27 @@ emit:
   pins:
   - name: jtag
     type: Jtag
+    desc: DTM JTAG external debug transport interface
   - name: core
     type: DmCore
+    desc: DM hart control and system-bus debug interface
 deps:
   xrabi: ^0.1
   xrmath: ^0.1
+sched:
+  sigma:
+    ctrl:
+      req_to_rdy: false
+      req_to_rsp: false
+      rdy_to_req: false
+      rsp_to_req: false
+    jtag:
+      req_to_rdy: false
+      req_to_rsp: false
+      rdy_to_req: false
+      rsp_to_req: false
+    core:
+      req_to_rdy: false
+      req_to_rsp: false
+      rdy_to_req: false
+      rsp_to_req: false
