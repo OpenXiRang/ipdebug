@@ -15,7 +15,7 @@ identity:
   - riscv
   ip_family: rvdbg
   integration_profile: []
-  maturity: simulated
+  maturity: formal
 contract:
   version: 1
   ctrl:
