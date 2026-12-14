@@ -18,7 +18,7 @@ identity:
   ip_family: rvtrace
   integration_profile:
   - apb4-slave
-  maturity: simulated
+  maturity: formal
 contract:
   version: 1
   ctrl:
