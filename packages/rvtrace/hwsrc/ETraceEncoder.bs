@@ -1,0 +1,16 @@
+package ETraceEncoder(
+  ETracePkt(..),
+  encodeBranchDelta
+) where
+
+struct ETracePkt =
+    valid :: Bool
+    fmt   :: Bit 2
+    delta :: Bit 32
+    ts    :: Bit 16
+  deriving (Bits, Eq, FShow)
+
+-- RISC-V E-Trace branch-delta packet encoding (fmt=1 compressed branch delta).
+encodeBranchDelta :: Bool -> Bit 32 -> Bit 32 -> Bit 16 -> ETracePkt
+encodeBranchDelta isBranch prevPc curPc ts =
+  ETracePkt { valid = isBranch; fmt = 2'd1; delta = curPc - prevPc; ts = ts }
