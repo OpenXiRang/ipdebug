@@ -19,17 +19,17 @@
 <div align="center">
 <table>
 <tr><th align="center" valign="middle"><small><small>Package</small></small></th><th align="center" valign="middle"><small><small>Maturity</small></small></th><th align="center" valign="middle"><small><small>Summary</small></small></th></tr>
-<tr><td align="center" valign="middle"><small><small><code>ela</code></small></small></td><td align="center" valign="middle"><small><small><code>simulated</code></small></small></td><td align="center" valign="middle"><small><small>32-bit trace capture buffer with masked pattern trigger, post-trigger window, software injection, and optional RLE.</small></small></td></tr>
-<tr><td align="center" valign="middle"><small><small><code>rvdbg</code></small></small></td><td align="center" valign="middle"><small><small><code>simulated</code></small></small></td><td align="center" valign="middle"><small><small>A Debug Module with a JTAG Debug Transport Module for one RISC-V hart.</small></small></td></tr>
-<tr><td align="center" valign="middle"><small><small><code>rvtrace</code></small></small></td><td align="center" valign="middle"><small><small><code>simulated</code></small></small></td><td align="center" valign="middle"><small><small>RISC-V N-Trace encoder emitting compressed branch-history and target-address packets into a circular trace FIFO.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>ela</code></small></small></td><td align="center" valign="middle"><small><small><code>formal</code></small></small></td><td align="center" valign="middle"><small><small>32-bit trace capture buffer with masked pattern trigger, post-trigger window, software injection, and optional RLE.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>rvdbg</code></small></small></td><td align="center" valign="middle"><small><small><code>formal</code></small></small></td><td align="center" valign="middle"><small><small>A Debug Module with a JTAG Debug Transport Module for one RISC-V hart.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>rvtrace</code></small></small></td><td align="center" valign="middle"><small><small><code>formal</code></small></small></td><td align="center" valign="middle"><small><small>RISC-V N-Trace encoder emitting compressed branch-history and target-address packets into a circular trace FIFO.</small></small></td></tr>
 </table>
 </div>
 
 <h3>Verify</h3>
 
 ```console
-$ xirang lint <package>
-$ xirang test <package>
+$ ran lint <package>
+$ ran test <package>
 ```
 
 <hr>
