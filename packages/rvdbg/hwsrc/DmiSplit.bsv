@@ -27,7 +27,7 @@ module mkDebugModule#(Integer resetId)(DebugModuleIfc#(n_harts))
   Reg#(Bit#(TMax#(1,hw))) hartsel <- mkReg(0);
   Vector#(n_harts, Reg#(Bool)) hreq   <- replicateM(mkReg(False));
   Vector#(n_harts, Reg#(Bool)) rreq   <- replicateM(mkReg(False));
-  Vector#(n_harts, Reg#(Bool)) halted <- replicateM(mkReg(False));
+  Vector#(n_harts, Wire#(Bool)) halted <- replicateM(mkDWire(False));
   Reg#(Bit#(32))          data0   <- mkReg(0);
   Reg#(Bit#(32))          rspD    <- mkReg(0);
   Reg#(Bool)              rspV    <- mkReg(False);
@@ -38,9 +38,9 @@ module mkDebugModule#(Integer resetId)(DebugModuleIfc#(n_harts))
   Wire#(DmiOp)    reqOp <- mkDWire(DmiOpNop);
 
   rule dmi_step;
-    rspV <= False;
-    if (reqV && reqOp != DmiOpNop) begin
-      rspV <= True;
+    Bool doDmi = (reqV && reqOp != DmiOpNop);
+    rspV <= doDmi;
+    if (doDmi) begin
       Bit#(TMax#(1, hw)) sel = hartsel;
       if (reqOp == DmiOpWrite) begin
         case (reqA)
@@ -144,7 +144,7 @@ module mkJtagDtm#(DmiIfc#(7) dmi, Bit#(32) idcode)(Jtag);
     s1 <= pad; s2 <= s1; last <= ck;
     Bool doReq = False;
     Bit#(7) rA = 0; Bit#(32) rD = 0; DmiOp rOp = DmiOpNop;
-    if (dmi.rspValid) data <= dmi.rdata;
+    Maybe#(Bit#(32)) nextData = dmi.rspValid ? tagged Valid dmi.rdata : tagged Invalid;
     if (ck == 1 && last == 0) begin
       case (st)
         Tlr:   ir <= 5'h01;
@@ -155,17 +155,18 @@ module mkJtagDtm#(DmiIfc#(7) dmi, Bit#(32) idcode)(Jtag);
         ShDr:  dr <= (dr >> 1) | (zeroExtend(di) << (len - 1));
         UpdDr:
           if (ir == 5'h10 && dr[17] == 1) begin
-            addr <= 0; data <= 0;
+            addr <= 0; nextData = tagged Valid 0;
           end else if (ir == 5'h11 && (dr[1:0] == 1 || dr[1:0] == 2)) begin
             doReq = True; rA = dr[40:34]; rD = dr[33:2];
             rOp = dr[1:0] == 2 ? DmiOpWrite : DmiOpRead;
             addr <= dr[40:34];
-            if (dr[1:0] == 2) data <= dr[33:2];
+            if (dr[1:0] == 2) nextData = tagged Valid dr[33:2];
           end
       endcase
       st <= advance(st, ms);
     end else if (ck == 0 && last == 1)
       tdoR <= st == ShIr ? irSh[0] : (st == ShDr ? dr[0] : 0);
+    if (nextData matches tagged Valid .nd) data <= nd;
     dmi.req(doReq, rA, rD, rOp);
   endrule
 
